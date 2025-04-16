@@ -118,7 +118,7 @@ model User {
 }
 ```
 
-## 🛠️ Step 7: Syncing Prisma to MySql Database
+## 🛠️ Step 7: Syncing Prisma to PostgreSQL Database
 
 ```bash
 # Added a User model
@@ -210,28 +210,28 @@ This project is a NestJS backend application connected to a MySQL database hoste
 
 - Go to [Railway](https://railway.app).
 - Click deploy a new project. 
-- Click deploy mysql.
-- Wait for a moment while MySQL db being created.
+- Click deploy postgresql.
+- Wait for a moment while PostgreSQL db being created.
 - Click connect button at top right.
 - Copy public network's connection URL and paste it in DATABASE_URL in .env or when deploying NestJS in render or other platform then copy paste the url in DATABASE_URL.
 
-## 🛠️ Step 2: Sync Prisma Schema to Railway MySQL
+## 🛠️ Step 2: Sync Prisma Schema to Railway PostgreSQL
 
 ```bash
 npx prisma generate
 npx prisma migrate deploy
 ```
 
-## 🛠️ Step 3: Connecting to Railway MySQL via VS Code
+## 🛠️ Step 3: Connecting to Railway PostgreSQL via VS Code
 
 - Install SQLTools extension in VS Code.
-- Install MySQL Driver for SQLTools.
+- Install PostgreSQL Driver for SQLTools.
 - Open the SQLTools Connections panel.
 - Create a new connection with the following settings:
 
 ```bash
 Name: Railway Cloud
-Driver: MySQL/MariaDB
+Driver: PostgreSQL
 Server: metro.proxy.rlwy.net  #can vary from the connection url
 Port: 46923  #can vary from the connection url
 Database: railway  # you can name anything of the database from the connection url
@@ -260,7 +260,7 @@ npm run start:prod
 - Add this in Environment Variables:
 
 ```bash
-DATABASE_URL = mysql://root:cgnYLBOFoCtjUjJDtVypZqaXejBUcqJR@metro.proxy.rlwy.net:46923/railway  # can vary from railway connection url
+DATABASE_URL = postgresql://root:cgnYLBOFoCtjUjJDtVypZqaXejBUcqJR@metro.proxy.rlwy.net:46923/railway  # can vary from railway connection url
 ```
 
 - Then deploy.
@@ -284,6 +284,7 @@ npx prisma generate
 
 - Delete node_modules, reinstall (npm install).
 - If it doesn't solves the issue then uninstall one drive or remove one drive from your nest js project. It sometimes create permission problems in node_modules
+- Sometimes Windows create problems regarding this.
 
 --- 
 

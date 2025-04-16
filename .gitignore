@@ -5,6 +5,9 @@
 /postgres
 /generator
 
+# Ignore SQLTools session files
+*.session.sql
+
 # Logs
 logs
 *.log

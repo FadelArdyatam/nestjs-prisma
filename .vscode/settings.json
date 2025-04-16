@@ -1,0 +1,14 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "server": "shinkansen.proxy.rlwy.net",
+            "port": 27166,
+            "driver": "PostgreSQL",
+            "name": "Railway Cloud",
+            "database": "railway",
+            "username": "postgres",
+            "password": "LtHcsmLeluvwXjHbYYfGDYYPQYCFtmrx"
+        }
+    ]
+}
