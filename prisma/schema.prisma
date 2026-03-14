@@ -21,18 +21,27 @@ model User {
 }
 
 model Author {
-  id       Int     @id @default(autoincrement())
-  name     String
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
   bio      String
   phone    String?
-  user     User    @relation(fields: [userId], references: [id])
-  userId   Int     @unique
-  books    Book[]
+  user     User      @relation(fields: [userId], references: [id])
+  userId   Int       @unique
+  articles Article[]
 }
 
-model Book {
-  id         Int     @id @default(autoincrement())
-  title      String
-  author     Author  @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  authorId   Int
+model Article {
+  id      Int           @id @default(autoincrement())
+  title   String
+  content String?
+  status  ArticleStatus @default(PENDING)
+
+  author   Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId Int
+}
+
+enum ArticleStatus {
+  SUCCESS
+  PENDING
+  CANCEL
 }

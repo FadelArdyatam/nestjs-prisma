@@ -31,15 +31,15 @@ export class AuthorService {
             email: true,
           },
         },
-        books: true
+        articles: true
       }
     });
     return authors
   }
 
-  findOne(id: number) {
+  async findOne(id: number) {
     //working in asynchronous way behind the scenes
-    return this.prisma.author.findUnique({
+    return await this.prisma.author.findUnique({
       where: { id },
       select: {
         id: true,
@@ -52,7 +52,7 @@ export class AuthorService {
             email: true,
           },
         },
-        books: true
+        articles: true
       }
     });
   }
